@@ -1,915 +1,558 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Brett Loy Portfolio Site</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-  <style>
-    :root {
-      --primary-color: #0a192f;
-      --secondary-color: #112240;
-      --accent-color: #64ffda;
-      --dark-bg: #020c1b;
-      --card-bg: #112240;
-      --text-primary: #ccd6f6;
-      --text-secondary: #8892b0;
-      --border-highlight: rgba(100, 255, 218, 0.3);
-      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-      --transition-standard: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-    
-    body {
-      font-family: 'Space Grotesk', sans-serif;
-      margin: 0;
-      background-color: var(--primary-color);
-      color: var(--text-primary);
-      overflow-x: hidden;
-      line-height: 1.6;
-      position: relative;
-    }
-    
-    /* Grid background pattern */
-    .grid-bg {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(23, 42, 69, 0.1) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(23, 42, 69, 0.1) 1px, transparent 1px);
-      z-index: -1;
-    }
-    
-    /* Data dots pattern */
-    .data-pattern {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      opacity: 0.15;
-      background-image: radial-gradient(var(--accent-color) 1px, transparent 1px);
-      background-size: 30px 30px;
-      z-index: -1;
-    }
-    
-    /* Navbar Styling */
-    .navbar {
-      background-color: rgba(10, 25, 47, 0.85);
-      padding: 1rem;
-      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(100, 255, 218, 0.1);
-    }
-    
-    .navbar-brand {
-      color: var(--accent-color) !important;
-      font-weight: 700;
-      letter-spacing: 1px;
-      transition: var(--transition-standard);
-    }
-    
-    .navbar-brand::before {
-      content: "< ";
-      opacity: 0.7;
-    }
-    
-    .navbar-brand::after {
-      content: " />";
-      opacity: 0.7;
-    }
-    
-    .navbar-brand:hover {
-      transform: translateY(-2px);
-    }
-    
-    .navbar-toggler {
-      border-color: var(--border-highlight);
-      padding: 0.5rem;
-    }
-    
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(100, 255, 218, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-    
-    .nav-link {
-      color: var(--text-primary) !important;
-      margin: 0 0.5rem;
-      position: relative;
-      font-weight: 500;
-      transition: var(--transition-standard);
-      padding: 0.5rem 0;
-    }
-    
-    .nav-link::before {
-      content: '01.';
-      color: var(--accent-color);
-      margin-right: 5px;
-      font-size: 0.8rem;
-      opacity: 0;
-      transition: var(--transition-standard);
-    }
-    
-    .nav-link:hover::before {
-      opacity: 1;
-    }
-    
-    .nav-item:nth-child(2) .nav-link::before { content: '02.'; }
-    .nav-item:nth-child(3) .nav-link::before { content: '03.'; }
-    .nav-item:nth-child(4) .nav-link::before { content: '04.'; }
-    .nav-item:nth-child(5) .nav-link::before { content: '05.'; }
-    .nav-item:nth-child(6) .nav-link::before { content: '06.'; }
-    .nav-item:nth-child(7) .nav-link::before { content: '07.'; }
-    
-    .nav-link:hover {
-      color: var(--accent-color) !important;
-      transform: translateY(-2px);
-    }
-    
-    /* Header Styling */
-    header {
-      padding: 8rem 0 6rem;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
-      opacity: 0.3;
-    }
-    
-    
-    @keyframes float {
-      0% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-      100% { transform: translateY(0px); }
-    }
-    /* Profile image wrapper (the frame) */
-.profile-pic-wrapper {
-  width: clamp(220px, 32vw, 300px);
-  margin: 0 auto 2rem;
-  border-radius: 14px;
-  overflow: hidden; /* CRITICAL: prevents warping */
-  border: 2px solid var(--border-highlight);
-  box-shadow: var(--card-shadow);
-  background-color: var(--secondary-color);
-}
-
-/* Actual image (no styling, no distortion) */
-.profile-pic {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-    .type-effect {
-      border-right: 3px solid var(--accent-color);
-      white-space: nowrap;
-      overflow: hidden;
-      display: inline-block;
-      animation: typing 3.5s steps(30, end), blink-caret 0.75s step-end infinite;
-    }
-    
-    @keyframes typing {
-      from { width: 0 }
-      to { width: 100% }
-    }
-    
-    @keyframes blink-caret {
-      from, to { border-color: transparent }
-      50% { border-color: var(--accent-color) }
-    }
-    
-    /* Section Styling */
-    section {
-      padding: 5rem 2rem;
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-      position: relative;
-    }
-    
-    section.visible {
-      opacity: 1;
-      transform: none;
-    }
-    
-    .section-header {
-      display: flex;
-      align-items: center;
-      margin-bottom: 2.5rem;
-    }
-    
-    .section-number {
-      color: var(--accent-color);
-      font-weight: 300;
-      margin-right: 0.5rem;
-      font-size: 1.2rem;
-    }
-    
-    .section-title {
-      font-weight: 700;
-      font-size: 1.8rem;
-      color: var(--text-primary);
-    }
-    
-    .section-header::after {
-      content: '';
-      display: block;
-      height: 1px;
-      background-color: var(--border-highlight);
-      flex-grow: 1;
-      margin-left: 20px;
-    }
-    
-    section p {
-      color: var(--text-secondary);
-      margin-bottom: 1.5rem;
-    }
-    
-    /* Experience Styling */
-    .experience-card {
-      background: var(--card-bg);
-      padding: 1.8rem;
-      border-radius: 8px;
-      box-shadow: var(--card-shadow);
-      border-top: 2px solid var(--border-highlight);
-    }
-
-    .experience-card h5 {
-      color: var(--accent-color);
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-    }
-
-    .experience-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      color: var(--text-secondary);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .experience-card ul {
-      color: var(--text-secondary);
-      padding-left: 1.2rem;
-      margin-bottom: 0;
-    }
-
-    .experience-card li {
-      margin-bottom: 0.5rem;
-    }
-
-    /* Projects Styling */
-    .project-card {
-      background: var(--card-bg);
-      padding: 1.8rem;
-      margin: 1rem 0;
-      border-radius: 8px;
-      box-shadow: var(--card-shadow);
-      transition: var(--transition-standard);
-      height: 100%;
-      position: relative;
-      overflow: hidden;
-      border-top: 2px solid var(--border-highlight);
-    }
-    
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, var(--accent-color) 0%, transparent 100%);
-      opacity: 0;
-      transition: var(--transition-standard);
-      z-index: 0;
-    }
-    
-    .project-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-    
-    .project-card:hover::before {
-      opacity: 0.05;
-    }
-    
-    .project-card h5 {
-      color: var(--accent-color);
-      margin-bottom: 1rem;
-      font-weight: 700;
-      position: relative;
-      z-index: 1;
-    }
-    
-    .project-card p {
-      margin-bottom: 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-    
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      color: var(--accent-color);
-      font-weight: 600;
-      transition: var(--transition-standard);
-      position: relative;
-      z-index: 1;
-    }
-    
-    .project-link i {
-      margin-left: 5px;
-      transition: var(--transition-standard);
-    }
-    
-    .project-link:hover {
-      color: var(--text-primary);
-    }
-    
-    .project-link:hover i {
-      transform: translateX(4px);
-    }
-    
-    /* Skills Styling */
-    .skills-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 1rem;
-      margin: 2rem 0;
-    }
-    
-    .skill-item {
-      background: var(--card-bg);
-      padding: 0.75rem 1.5rem;
-      border-radius: 5px;
-      box-shadow: var(--card-shadow);
-      transition: var(--transition-standard);
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      border: 1px solid transparent;
-    }
-    
-    .skill-item::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, var(--accent-color) 0%, transparent 100%);
-      opacity: 0;
-      transition: var(--transition-standard);
-      z-index: 0;
-    }
-    
-    .skill-item:hover {
-      transform: translateY(-3px);
-      border-color: var(--border-highlight);
-    }
-    
-    .skill-item:hover::before {
-      opacity: 0.1;
-    }
-    
-    .skill-item i {
-      margin-right: 8px;
-      color: var(--accent-color);
-      position: relative;
-      z-index: 1;
-    }
-    
-    .skill-text {
-      position: relative;
-      z-index: 1;
-    }
-    
-    /* Contact Section Styling */
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      margin: 0.5rem 1rem;
-      color: var(--text-primary);
-      transition: var(--transition-standard);
-      position: relative;
-    }
-    
-    .contact-link::before {
-      content: '';
-      position: absolute;
-      bottom: -3px;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background-color: var(--accent-color);
-      transition: var(--transition-standard);
-    }
-    
-    .contact-link i {
-      margin-right: 10px;
-      transition: var(--transition-standard);
-      color: var(--accent-color);
-    }
-    
-    .contact-link:hover {
-      color: var(--accent-color);
-    }
-    
-    .contact-link:hover::before {
-      width: 100%;
-    }
-    
-    .contact-link:hover i {
-      transform: scale(1.2);
-    }
-    
-    /* Button Styling */
-    .btn-custom {
-      background-color: transparent;
-      color: var(--accent-color);
-      border: 1px solid var(--accent-color);
-      padding: 0.75rem 1.5rem;
-      border-radius: 5px;
-      font-weight: 600;
-      transition: var(--transition-standard);
-      position: relative;
-      overflow: hidden;
-      z-index: 1;
-    }
-    
-    .btn-custom::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(100, 255, 218, 0.1);
-      transition: var(--transition-standard);
-      z-index: -1;
-    }
-    
-    .btn-custom:hover {
-      color: var(--accent-color);
-      transform: translateY(-3px);
-      box-shadow: 0 4px 10px rgba(100, 255, 218, 0.2);
-    }
-    
-    .btn-custom:hover::before {
-      left: 0;
-    }
-    
-    /* Footer Styling */
-    footer {
-      text-align: center;
-      padding: 2rem;
-      background-color: var(--dark-bg);
-      color: var(--text-secondary);
-      border-top: 1px solid var(--border-highlight);
-      position: relative;
-    }
-    
-    .social-icons {
-      margin: 1rem 0;
-    }
-    
-    .social-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 5px;
-      background-color: var(--card-bg);
-      color: var(--accent-color);
-      margin: 0 0.5rem;
-      transition: var(--transition-standard);
-      border: 1px solid transparent;
-    }
-    
-    .social-icon:hover {
-      transform: translateY(-5px) rotate(10deg);
-      border-color: var(--border-highlight);
-    }
-    
-    /* Background Elements */
-    .bg-element {
-      position: absolute;
-      opacity: 0.15;
-      pointer-events: none;
-    }
-    
-    .bg-circle {
-      width: 350px;
-      height: 350px;
-      border: 2px solid var(--accent-color);
-      border-radius: 50%;
-      right: -100px;
-      top: 100px;
-    }
-    
-    .bg-square {
-      width: 200px;
-      height: 200px;
-      border: 2px solid var(--accent-color);
-      left: -50px;
-      bottom: 100px;
-      transform: rotate(45deg);
-    }
-    
-    .divider {
-      height: 4px;
-      width: 50px;
-      background-color: var(--accent-color);
-      margin: 0 auto 2rem;
-      opacity: 0.5;
-    }
-    
-    /* Responsive Adjustments */
-    @media (max-width: 768px) {
-      section {
-        padding: 3rem 1rem;
-      }
-      
-      .skills-container {
-        gap: 0.5rem;
-      }
-      
-      .skill-item {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
-      }
-      
-      .section-title {
-        font-size: 1.5rem;
-      }
-      
-      .bg-circle, .bg-square {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brett Loy, Data Analyst</title>
+<meta name="claude:search" content="Portfolio site for Brett Loy, a data analyst in the San Francisco Bay Area working on housing and market data. Tabbed navigation switches between Home with his photo and profile, Experience at IDX Exchange and Stanford School of Medicine, Case studies on MLS housing records, baseball stolen base tracking and San Francisco Airbnb pricing, Skills, Qualifications and Contact. Warm cream layout with a soft serif and olive green accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FCF7F0;--band:#F3EADC;--card:#FCF7F0;--ink:#2B2A26;--body:#4A473F;--soft:#7E7360;--green:#4F6B52;--pale:#BBCBBC;--serif:Fraunces,Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.68}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;letter-spacing:-.012em}
+p,ul{margin:0}
+a{color:var(--green)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 32px}
+.num{font-variant-numeric:tabular-nums}
+.panel[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  <div class="data-pattern"></div>
-  
-  <nav class="navbar navbar-expand-lg sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="#">Brett Loy</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#barber">Entrepreneur</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
 
-  <header>
-    <div class="bg-element bg-circle"></div>
-    <div class="container">
-      <div class="profile-pic-wrapper">
-        <img src="profile.png" alt="Brett Loy" class="profile-pic" />
-      </div>      
-      <h1 class="text-center mb-2">Brett Loy</h1>
-      <p class="lead mb-4 text-center text-secondary">Aspiring Data Scientist & Analyst</p>
-      <div class="divider"></div>
-      <div class="text-center">
-        <a href="#contact" class="btn btn-custom">Get In Touch</a>
-      </div>
-    </div>
-  </header>
+<style>
+.nav{position:sticky;top:0;z-index:20;background:rgba(252,247,240,.94);backdrop-filter:blur(8px);border-bottom:1px solid #EADFCE}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px}
+.nav b{font-family:var(--serif);font-weight:600;font-size:19px;white-space:nowrap}
+.topnav{display:flex;gap:4px}
+.topnav a{color:var(--soft);text-decoration:none;font-size:14.5px;padding:7px 13px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{color:var(--green)}
+.topnav a[aria-current=page]{background:var(--green);color:var(--bg)}
+@media(max-width:780px){.nav .wrap{flex-direction:column;gap:11px;align-items:flex-start}.topnav{flex-wrap:wrap;gap:3px;margin-left:-13px}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <b>Brett Loy</b>
+    <nav class="topnav">
+      <a href="#home">Home</a>
+      <a href="#experience">Experience</a>
+      <a href="#cases">Case studies</a>
+      <a href="#skills">Skills</a>
+      <a href="#qualifications">Qualifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">01.</span>
-        <h2 class="section-title">About Me</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <p>Hi, I’m Brett Loy. I’m passionate about uncovering insights from data and turning them into clear, actionable outcomes. My ideal role lies in data analysis or data science, where I can apply my skills in Python, SQL, R, Tableau and Microsoft Excel to solve meaningful problems and support smarter decision-making.
-            I bring a blend of technical ability, adaptability, and professionalism to every project. With experience in both leadership and entrepreneurial settings, I’m confident in my ability to contribute to dynamic teams and deliver results in fast-paced environments.
-            </p>
+<main>
+
+<style>
+.hero{padding:62px 0 10px}
+.hero .wrap{display:grid;grid-template-columns:290px 1fr;gap:54px;align-items:center}
+.shot{aspect-ratio:4/5;border-radius:145px 145px 14px 14px;overflow:hidden;background:#E6DCCB}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.name{font-family:var(--serif);font-weight:600;font-size:27px;letter-spacing:-.015em;line-height:1.1}
+.role{font-size:14.5px;color:var(--green);font-weight:500;letter-spacing:.01em;margin-top:5px}
+.hero h1{font-size:clamp(27px,4.1vw,43px);line-height:1.19;margin-top:22px;font-weight:400;max-width:19ch}
+.hero h1 em{font-style:italic;color:var(--green)}
+.hero .lede{margin-top:20px;max-width:50ch;color:var(--body)}
+.cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.cta a,.cta button{text-decoration:none;font:inherit;font-size:15px;border-radius:999px;padding:10px 21px;cursor:pointer;background:transparent}
+.cta .solid{background:var(--green);color:var(--bg)}
+.cta .ghost{border:1px solid #D6C9B4;color:var(--ink)}
+@media(max-width:800px){.hero{padding-top:40px}.hero .wrap{grid-template-columns:1fr;gap:28px}.shot{max-width:240px}}
+</style>
+<section class="panel" id="home">
+  <div class="hero">
+    <div class="wrap">
+      <div class="shot"><img src="brett.jpg" alt="Brett Loy" width="900" height="1125"></div>
+      <div>
+        <p class="name">Brett Loy</p>
+        <p class="role">Data Analyst, Housing and Market Data</p>
+        <h1>I use SQL and Python to find <em>what's actually in the data</em>, and Tableau to make sure someone acts on it.</h1>
+        <p class="lede">I work in Python, R, SQL and Tableau on property and market data, mostly what a home sells for and how long it takes to get there. Based in the San Francisco Bay Area, finishing an M.S. in Applied Analytics at USC.</p>
+        <div class="cta">
+          <a class="solid" href="#cases">Read the case studies</a>
+          <a class="ghost" href="#contact">Get in touch</a>
+          <button class="ghost" type="button" data-resume>Resume</button>
         </div>
       </div>
     </div>
-    <div class="bg-element bg-square"></div>
-  </section>
+  </div>
 
-  <section id="education">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">02.</span>
-        <h2 class="section-title">Education</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="experience-card mb-4">
-            <h5>Master of Science in Applied Analytics</h5>
-            <div class="experience-meta">
-              <span>University of Southern California</span>
-              <span>Jan 2026 – Dec 2027 (Expected)</span>
-            </div>
-            <ul>
-              <li>Coursework: Applied Business Analytics and AI, Visualization with Data, Statistics for Applied Data Analytics, Regression Modeling for Applied Predictive Analytics.</li>
-            </ul>
-          </div>
-          <div class="experience-card">
-            <h5>Bachelor of Science in Statistics – Data Science Track, Minor in Mathematics</h5>
-            <div class="experience-meta">
-              <span>University of California, Davis</span>
-              <span>Sept 2021 – Jun 2025</span>
-            </div>
-            <ul>
-              <li>Coursework: Practice in Data Science, Multivariate Data Analysis, Statistical Learning, Applied Linear Algebra.</li>
-            </ul>
-          </div>
+  <style>
+  .tools{padding:34px 0 0}
+  .tools .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;border-top:1px solid #EADFCE;padding-top:26px}
+  .tools b{font-family:var(--serif);font-weight:600;font-size:20px;display:block;line-height:1.2}
+  .tools span{font-size:13.5px;color:var(--soft);display:block;margin-top:4px;line-height:1.5}
+  @media(max-width:760px){.tools .wrap{grid-template-columns:repeat(2,1fr);gap:20px}}
+  .band{margin-top:44px;background:var(--band);padding:34px 0}
+  .band .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+  .band b{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--green);display:block;line-height:1.15}
+  .band span{font-size:13.5px;color:var(--soft);display:block;margin-top:4px;line-height:1.45}
+  @media(max-width:820px){.band .wrap{grid-template-columns:repeat(2,1fr);gap:20px}}
+  </style>
+  <div class="tools">
+    <div class="wrap">
+      <div><b>Python</b><span>Pandas, Polars, NumPy, scikit-learn, SciPy</span></div>
+      <div><b>R</b><span>dplyr, tidyr, ggplot2</span></div>
+      <div><b>SQL</b><span>MySQL, DBeaver, Docker</span></div>
+      <div><b>Tableau</b><span>Dashboards, choropleths, geospatial</span></div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div><b class="num">179</b><span>bad sales records caught before use</span></div>
+      <div><b class="num">2.5 yrs</b><span>of MLS data cleaned and rebuilt</span></div>
+      <div><b class="num">10+</b><span>Tableau dashboards shipped</span></div>
+      <div><b class="num">50k+</b><span>listings analyzed</span></div>
+      <div><b class="num">12</b><span>student teams mentored to launch</span></div>
+    </div>
+  </div>
+
+  <style>
+  .sec{padding:66px 0}
+  .sec h2{font-size:27px;margin-bottom:8px}
+    .profile{display:grid;grid-template-columns:1fr 260px;gap:52px;align-items:start}
+  .profile p{color:var(--body);max-width:62ch}
+  .profile p + p{margin-top:16px}
+  .facts{background:var(--band);border-radius:16px;padding:24px 26px}
+  .facts div{padding:11px 0;border-top:1px solid #E4D7C2}
+  .facts div:first-child{border-top:0;padding-top:0}
+  .facts dt{font-size:13px;color:var(--soft)}
+  .facts dd{margin:2px 0 0;font-size:15.5px}
+  @media(max-width:820px){.sec{padding:48px 0}.profile{grid-template-columns:1fr;gap:28px}}
+  </style>
+  <div class="sec">
+    <div class="wrap">
+      <h2>Profile</h2>
+      <div class="profile">
+        <div>
+          <p>Most of my work has been property and local market data: what a home sells for, how long it sits, and which neighborhoods are priced out of line with what they actually offer.</p>
+          <p>I work in Python and SQL, build dashboards in Tableau, and model in R. Profiling is the part I care most about: finding out what is actually in a table before anyone builds on top of it. It is slow, nobody asks for it, and I think it matters more than whatever model comes after.</p>
+          <p>The other half I spend real time on is the chart at the end. A good visual is the fastest way to show a trend to someone who does not work in the data, and the people who have to act on an analysis are usually not the people who ran it.</p>
+          <p>Before analytics I spent five years running a barbershop I started at sixteen. I put in an online booking system, found that weekday evenings ran about 30% busier than mornings while weekends cancelled more often, and rebuilt my hours around it. Monthly revenue went up 15%.</p>
         </div>
+        <dl class="facts">
+          <div><dt>Location</dt><dd>San Francisco Bay Area</dd></div>
+          <div><dt>Most recently</dt><dd>Data Analyst Intern, IDX Exchange</dd></div>
+          <div><dt>Focus</dt><dd>Housing and market analytics</dd></div>
+          <div><dt>Studying</dt><dd>M.S. Applied Analytics, USC</dd></div>
+          <div><dt>Open to</dt><dd>Data analyst and data scientist roles</dd></div>
+        </dl>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="experience">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">03.</span>
-        <h2 class="section-title">Experience</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <div class="experience-card">
-            <h5>Program Assistant</h5>
-            <div class="experience-meta">
-              <span>Stanford Center for Asian Health Research and Education, Palo Alto, CA</span>
-              <span>Apr 2026 – Jul 2026</span>
-            </div>
-            <ul>
-              <li>Developed AI and data analysis curriculum such as prompt engineering, fact-checking, statistics fundamentals, and Python.</li>
-              <li>Facilitated group project work in applied AI projects focused on topics related to Asian health disparities, helping them analyze information, build educational apps or websites, and communicate complex findings in clear, concise methods.</li>
-              <li>Demonstrated strong communication skills by simplifying complicated concepts and leading project discussions.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<style>
+.job{background:var(--band);border-radius:18px;padding:32px 34px}
+.job + .job{margin-top:16px}
+.job h3{font-size:22px}
+.job .meta{font-size:14.5px;color:var(--soft);margin-top:3px}
+.job ul{list-style:none;padding:0;margin-top:17px}
+.job li{position:relative;padding-left:20px;margin-top:10px;color:var(--body);max-width:72ch}
+.job li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:2px;border-radius:2px;background:var(--pale)}
+@media(max-width:620px){.job{padding:24px 22px}}
+</style>
+<section class="panel sec" id="experience" hidden>
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="job">
+      <h3>Data Analyst Intern</h3>
+      <p class="meta">IDX Exchange, Remote. September to December 2026.</p>
+      <ul>
+        <li>Built a Python pipeline cleaning 2.5+ years of monthly California MLS listing and sold data, and profiled three MySQL tables in Docker and DBeaver with SQL to flag data quality issues.</li>
+        <li>Engineered the housing metrics the team reports on, including price per square foot, close to list ratio and listing to contract days, then enriched transactions with FRED 30 year mortgage rates and school district boundaries through a geospatial join.</li>
+        <li>Developed 10+ Tableau dashboards covering San Mateo County market trends and the competitive landscape, including top agents and brokerages and zip code price heat maps, supporting a market intelligence report and a stakeholder presentation.</li>
+      </ul>
     </div>
-  </section>
-
-  <section id="skills">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">04.</span>
-        <h2 class="section-title">Skills</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="skills-container">
-            <div class="skill-item">
-              <i class="fab fa-python"></i>
-              <span class="skill-text">Python</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-chart-line"></i>
-              <span class="skill-text">R Studio</span>
-            </div>
-            <div class="skill-item">
-              <i class="fab fa-html5"></i>
-              <span class="skill-text">HTML</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-database"></i>
-              <span class="skill-text">SQL</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-chart-pie"></i>
-              <span class="skill-text">Tableau</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-file-excel"></i>
-              <span class="skill-text">Microsoft Office(Excel)</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-file-excel"></i>
-              <span class="skill-text">Google Workspace(Sheets)</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-chart-bar"></i>
-              <span class="skill-text">Data Analysis</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-brain"></i>
-              <span class="skill-text">Statistical Modeling/Analysis</span>
-            </div>
-            <div class="skill-item">
-              <i class="fas fa-project-diagram"></i>
-              <span class="skill-text">Data Visualization</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="job">
+      <h3>AI and Data Analytics Program Assistant</h3>
+      <p class="meta">Stanford School of Medicine, Palo Alto. April to August 2026.</p>
+      <ul>
+        <li>Guided student teams through applied AI projects using CDC data disaggregated by race, focused on Asian health disparities, with a shipped educational app or website as the deliverable.</li>
+        <li>Built sample analytics projects in Python covering the statistics, prompt engineering and fact checking each team needed.</li>
+        <li>Mentored twelve teams of six students from no prior technical experience to a working product. All twelve shipped.</li>
+      </ul>
     </div>
-  </section>
-
-  <section id="projects">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">05.</span>
-        <h2 class="section-title">Projects</h2>
-      </div>
-      
-      <div class="row g-4">
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>Stolen Base Tracking Analytics (SMT Data Challenge 2026)</h5>
-            <p>An R pipeline that detects stolen base attempts directly from Minor League Baseball optical player-tracking data. Measures runner top speed and jump alongside catcher pop time and throw velocity, then models Safe% with logistic regression to power broadcast-style leaderboards and a "Stolen Base Spotlight" that flags plays where the outcome beat the model.</p>
-            <a href="https://github.com/brettloy/Stolen_Base_Tracking_Analytics_and_Visuals" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>SF Airbnb Neighborhood Value Analysis</h5>
-            <p>This Tableau project visualizes Airbnb activity across San Francisco neighborhoods using spatial and listing data. The dashboard allows users to explore neighborhood-level metrics like average price per night, listing density, and value score (calculated as average rating per price). The interactive map helps identify which areas are most expensive, most popular, and best value for guests.</p>
-            <a href="https://github.com/brettloy/SF-Airbnb-Analysis" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div> 
-  
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>LA Airbnb Rental Price Analysis</h5>
-            <p>An end-to-end statistical study of Los Angeles Airbnb listings to guide short-term rental investment. Profiled and cleaned a 79-feature dataset, ran univariate and bivariate EDA, and used bootstrap confidence intervals and distribution fitting to identify which property types command higher nightly prices.</p>
-            <a href="https://github.com/brettloy/LA-Airbnb-Price-Modeling" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>Bank Marketing Study</h5>
-            <p>EDA and an interactive Plotly dashboard built on a Portuguese bank's telemarketing data to identify which clients subscribe to term deposits. Used pandas/Polars groupby aggregations to segment clients by demographics, banking history, and campaign contact, translating the findings into ranked recommendations for bank management.</p>
-            <a href="https://github.com/brettloy/Bank-Marketing-Study" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>Restaurant Revenue Prediction</h5>
-            <p>This R project uses regression, classification, and resampling methods to analyze a simulated restaurant dataset and predict monthly revenue. The aim is to identify the most important business factors contributing to a restaurant’s financial success, using both exploratory data analysis and advanced modeling techniques.</p>
-            <a href="https://github.com/brettloy/Restaurant-Revenue-Prediction" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-  
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>Heart Disease Risk Prediction</h5>
-            <p>This project in R explores complex relationships between various health indicators and the risk of heart disease using statistical modeling techniques. We focus on conditional entropy and odds ratios to evaluate both individual predictor strength and interaction effects between covariates.</p>
-            <a href="https://github.com/brettloy/Heart-Disease-Risk-Factors-Project" target="_blank" class="project-link">View Project <i class="fas fa-arrow-right"></i></a>
-          </div>
-        </div>
-  
-        <div class="col-md-6">
-          <div class="project-card">
-            <h5>Analysis of Crimes in the US</h5>
-            <p>This project investigates the relationship between demographic and infrastructural factors and serious crime rates across counties in the United States. Using both frequentist and Bayesian statistical modeling approaches, we identify key predictors of crime and assess the reliability of different statistical frameworks.</p>
-            <a href="https://github.com/brettloy/Analysis-of-Crimes-in-the-US" target="_blank" class="project-link">
-              View Project <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-      </div>
+    <div class="job">
+      <h3>Founder and Independent Barber</h3>
+      <p class="meta">Prime Cuts Barber Company, Foster City. March 2020 to July 2025.</p>
+      <ul>
+        <li>Started the shop at sixteen and ran it for five years, replacing manual scheduling with an online booking system that generated a dataset worth analyzing.</li>
+        <li>Conducted exploratory analysis on demand patterns in Excel and Python, segmenting by hour, day of week and service type.</li>
+        <li>Restructured availability and promotion timing around those findings, contributing to a 15% increase in monthly revenue.</li>
+      </ul>
     </div>
-  </section>
-
-  <section id="Entrepreneur">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">06.</span>
-        <h2 class="section-title">Barber Business</h2>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-          <p>As a self-employed barber, I've created my own online booking platform and manage client relationships through digital marketing. Applying my academic skills, I analyzed client demand patterns using Excel and Python(pandas) to identify peak hours and client behavior trends. Furthermore I optimized scheduling and service strategy, leveraging data-driven insights that increased monthly revenue by 15%
-            and significantly improved client retention.</p>
-          
-        </div>
-      </div>
+    <div class="job">
+      <h3>Treasurer</h3>
+      <p class="meta">Tau Kappa Epsilon, Davis. September 2022 to June 2025.</p>
+      <ul>
+        <li>Built Excel financial trackers using pivot tables to simplify event reimbursements, philanthropy donations and expense logging, so the exec team could read its own budget without a finance background.</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact">
-    <div class="container">
-      <div class="section-header">
-        <span class="section-number">07.</span>
-        <h2 class="section-title">Contact</h2>
-      </div>
-      <div class="row justify-content-center text-center">
-        <div class="col-lg-8">
-          <p>I'm currently looking for internship opportunities in data analytics or science. Feel free to reach out if you'd like to connect!</p>
-          <div class="d-flex flex-wrap justify-content-center">
-            <a href="mailto:brettloy07@gmail.com" class="contact-link">
-              <i class="fas fa-envelope"></i> brettloy07@gmail.com
-            </a>
-            <a href="https://github.com/brettloy" target="_blank" class="contact-link">
-              <i class="fab fa-github"></i> GitHub
-            </a>
-            <a href="https://www.linkedin.com/in/brett-loy-461b13240/" target="_blank" class="contact-link">
-              <i class="fab fa-linkedin"></i> LinkedIn
-            </a>
-          </div>
-          <div class="mt-5">
-            <a href="https://github.com/brettloy/brettloy.github.io/blob/main/Brett_Loy_Resume_2026_Jul.pdf" target="_blank" class="contact-link">
-              <i class="fas fa-file-pdf me-2"></i> My Resume
-            </a>
-          </div>
-        </div>
-      </div>
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+.tabs button{font:inherit;font-size:14.5px;padding:8px 17px;border-radius:999px;border:1px solid #E0D3BE;background:transparent;color:var(--body);cursor:pointer}
+.tabs button.on{background:var(--green);border-color:var(--green);color:var(--bg)}
+.case{border:1px solid #E6DAC6;border-radius:18px;padding:30px 32px;background:var(--card)}
+.case + .case{margin-top:18px}
+.case[hidden]{display:none}
+.shotbox{min-height:148px;border-radius:12px;border:1px dashed #D3C3A8;background:#F7F0E4;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 30px;font-size:13.5px;color:#9A8B73;line-height:1.55;margin-bottom:24px}
+.shotbox:has(img){min-height:0;padding:0;border:0;background:none}
+.shotbox img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid #E6DAC6}
+figure.shotbox{margin:0 0 10px}
+.cap{font-size:13.5px;color:var(--soft);margin-bottom:24px;line-height:1.5}
+.kicker{font-size:13px;color:var(--green);font-weight:500}
+.case h3{font-size:24px;margin-top:6px}
+.case .tag{color:var(--soft);font-size:15px;margin-top:6px;max-width:62ch}
+.case > .chips{margin-top:14px}
+.blocks{margin-top:22px}
+.blocks > div{display:grid;grid-template-columns:168px 1fr;gap:26px;padding:15px 0;border-top:1px solid #EFE4D2}
+.blocks dt{font-size:13px;color:var(--soft);padding-top:2px}
+.blocks dd{margin:0;color:var(--body);max-width:66ch}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{font-size:13px;border:1px solid #E0D3BE;border-radius:999px;padding:3px 11px;color:var(--body)}
+.todo{color:#A08E74;font-style:italic;border-left:2px solid #E0D3BE;padding-left:13px}
+.links{margin-top:14px;font-size:15px}
+.pull{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5;color:var(--green);margin-top:22px;padding-left:20px;border-left:3px solid var(--pale);max-width:56ch}
+@media(max-width:700px){.case{padding:24px 22px}.blocks > div{grid-template-columns:1fr;gap:5px}}
+</style>
+<section class="panel sec" id="cases" hidden>
+  <div class="wrap">
+    <h2>Case studies</h2>
+
+    <div class="tabs" id="tabs">
+      <button class="on" data-filter="all">All projects</button>
+      <button data-filter="python">Python</button>
+      <button data-filter="r">R</button>
+      <button data-filter="sql">SQL</button>
+      <button data-filter="tableau">Tableau</button>
     </div>
-  </section>
 
-  <footer>
-    <div class="container">
-      <div class="social-icons">
-        <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
-        <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
-        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
-      </div>
-      <p>&copy; 2026 Brett Loy. All rights reserved.</p>
-      <p class="small mt-2">Designed & Built by Brett Loy</p>
+    <article class="case" data-tech="python sql tableau">
+      <figure class="shotbox"><img src="idx-dashboard.png" alt="Tableau dashboard showing San Mateo County new listings and closed sales by month, with separate lines for 2024, 2025 and 2026" width="1500" height="1399"></figure>
+      <p class="cap">Market Activity dashboard. New listings and closed sales by month, one line per year, filterable by city, county, ZIP code and property sub type.</p>
+      <p class="kicker">Internship, IDX Exchange</p>
+      <h3>Rebuilding two and a half years of California housing records</h3>
+      <p class="tag">Making a market intelligence report possible by fixing the data underneath it first.</p>
+      <div class="chips"><span>Python</span><span>pandas</span><span>geopandas</span><span>SQL</span><span>Docker</span><span>DBeaver</span><span>Tableau</span><span>FRED</span></div>
+      <p class="links"><a href="https://github.com/brettloy/IDX-Exchange-Data-Analyst">Code and dashboards on GitHub</a></p>
+      <dl class="blocks">
+        <div><dt>Key insight</dt><dd>San Mateo County is in a frozen market. Closed sales fell from 2,709 in 2024 to 1,661 in 2025, and new listings fell about 40% over the same year, from roughly 2,690 to 1,620. Prices did not follow. Monthly median close price tracked at nearly the same level across both years, because buyers and sellers pulled back at roughly the same rate and inventory never built up enough to push prices down. Turnover is low and competition for what does list is high. Set that year over year decline aside and seasonality explains most of what is left: the month of the year moves new listings, closed sales and average days on market more than anything else in the data.</dd></div>
+        <div><dt>Problem</dt><dd>The team needed a market intelligence report on San Mateo County, but the underlying MLS data had never been systematically checked.</dd></div>
+        <div><dt>Dataset</dt><dd>CRMLS residential data for California, January 2024 through April 2026: 546,636 listings and 413,512 closed sales. Outlier flagging left 347,776 sold records analysis ready. The dashboards and report narrow to San Mateo County, where 4,849 filtered sales cover 20 cities and towns. One definition worth stating up front: days on market here runs from listing date to contract date, not to close, so median escrow adds roughly 23 days on top.</dd></div>
+        <div><dt>Approach and methodology</dt><dd>A seven stage Python pipeline, each stage reading the output of the one before it. Monthly CRMLS exports are aggregated into a single listings and a single sold dataset, filtered to Residential, with columns over 90% null dropped. FRED's MORTGAGE30US series is resampled from weekly to monthly and joined on year and month. Cleaning covers date typing, duplicate removal and missing values, and flags rows that fail date or geographic consistency. Feature engineering adds price per square foot, close to list ratios and contract timing, plus a geopandas spatial join against the 2024-25 school district shapefile. The last stage applies business rules, then IQR outlier flags on price, living area and days on market, and writes two datasets: one with every row kept and flagged, one filtered for analysis. Any exclusion can be traced back.</dd></div>
+        <div><dt>Business impact</dt><dd>The seasonality finding tells a seller when to list. New listings and closed sales fall through the winter and holiday months, then recover, peaking April through June and again September through October. Average days on market runs the same cycle inverted, forming a U shape every year, with the valley from March to May and the peaks in December and January, when sellers wait longest for a buyer. The shape repeats across 2024, 2025 and 2026, so a seller listing in spring is working with the shortest time to contract of the year and one listing in December is working with the longest.</dd></div>
+        <div><dt>Strategic information</dt><dd>Two caveats sit on the frozen market read. One year of decline is not a trend, and the data ends in April 2026, a partial month, with closed sales tracking upward as it cut off. Whether the freeze is thawing or 2025 was an outlier needs a few more months of data to answer.<br><br>The second is a data quality problem worth raising with CRMLS. The listing agent field does not distinguish teams from individuals. Teams hold their own memberships and register under a brand name, so a group is recorded exactly as a solo agent is, and any leaderboard built on that field compares the two without saying so. It already distorts the rankings: two entries closed almost identical dollar volume, $51.5M against $50.8M, on 30 units versus 41.</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" data-tech="r">
+      <figure class="shotbox"><img src="smt-spotlight.png" alt="Stolen Base Spotlight scoreboard graphic reading GOOD SLIDE, showing a 13 percent Safe probability against an actual safe result, with runner and catcher metrics below" width="1400" height="787"></figure>
+      <p class="cap">A Stolen Base Spotlight board. The model gave this runner a 13% chance of being safe against a 1.95 second pop time and an 80.8 mph throw. He was safe, so the board fires GOOD SLIDE! and tells the crowd why the play was worth watching.</p>
+      <p class="kicker">SMT Data Challenge 2026, Team 305 with Brady Schenck</p>
+      <h3>Measuring a stolen base instead of just recording it</h3>
+      <p class="tag">Detecting steal attempts from optical tracking rather than scorekeeper labels, then turning the measurements into live scoreboard graphics for a Minor League park.</p>
+      <div class="chips"><span>R</span><span>Arrow</span><span>tidyverse</span><span>Logistic regression</span><span>Decision tree</span><span>Random forest</span><span>XGBoost</span><span>gganimate</span><span>sportyR</span></div>
+      <p class="links"><a href="https://github.com/brettloy/Stolen_Base_Tracking_Analytics_and_Visuals">Pipeline on GitHub</a> and <a href="https://github.com/brettloy/Stolen_Base_Tracking_Analytics_and_Visuals/blob/main/paper/team-305-paper.pdf">the submitted paper</a></p>
+      <dl class="blocks">
+        <div><dt>Key insight</dt><dd>The decision tree posted the higher test AUC and logistic regression was still the right model. A scoreboard displays a number, so it needs a Safe% a fan can read as a probability, and the tree's estimates were steppy where the logistic model's were smooth. Optimizing the classification metric would have produced a worse product.<br><br>The second finding sits upstream of any model. The common shortcut for identifying a steal is to require that the catcher threw, and that shortcut quietly deletes every uncontested steal and leaves a sample biased toward contested plays.</dd></div>
+        <div><dt>Problem</dt><dd>A box score records whether a runner advanced, not what produced the result. Genuine attempts look identical to opportunistic advances on a wild pitch, and the athleticism on both sides of the play goes unmeasured. Minor League parks also lack the tracking graphics that MLB broadcasts take for granted, so a fan watching a steal has no way to know whether it was the runner's jump, his speed, or a slow exchange behind the plate.</dd></div>
+        <div><dt>Dataset</dt><dd>SMT Data Challenge 2026 optical tracking from Minor League Baseball: ball events, ball positions, player positions, lineups and game info. The player positions table runs to several gigabytes, so the pipeline filters it in Arrow before collecting anything into memory. Coordinates are in feet, with second base at (0, 90 root 2), and each play begins three seconds before pitch release.<br><br>The funnel runs 11,537 candidate plays with catcher metrics down to 168 confirmed steal attempts, 170 rows of runner metrics, and 96 plays carrying complete metrics on both sides with a clean safe or out outcome. Those 96 train the model. The pipeline outputs 40 leaderboard entries, the top 10 in each of four metrics, and 12 Spotlight moments.</dd></div>
+        <div><dt>Approach and methodology</dt><dd>Attempts are detected from movement rather than from recorded outcomes. Candidates come from the base state in the lineups table, a runner on first with second unoccupied, with batted balls, pickoffs, walks and hit by pitches removed. A candidate is confirmed using displacement toward second base, around 45 feet, together with the runner's closing speed relative to pitch release, with thresholds validated against the observed displacement distributions. Whether the catcher threw is recorded as a covariate rather than used as a filter, for the bias reason above.<br><br>Outcomes come from the base state on the next play, grouped inside the half inning so a label can never cross innings. Caught stealings that end an inning are flagged for review, and ambiguous plays were animated and checked by hand before the labels were locked.<br><br>Four metrics come off the tracking stream. Runner top speed is the highest one second rolling average rather than a single frame peak, since frame-level spikes would otherwise inflate the leaderboard. Jump is speed 0.4 seconds after release minus speed at release. Pop time runs from the catcher taking the pitch to the middle infielder receiving the throw, split into exchange and flight. Throw velocity comes from successive three-dimensional ball displacements, keeping the maximum, the 95th percentile and the mean, with the 95th percentile used in the model for the same noise reason.<br><br>Modeling used a 70/30 split on a fixed seed. Logistic regression, a decision tree and a random forest were compared, with the classification threshold chosen on the training set by sweeping cutoffs from 0.05 to 0.95 for the best balanced accuracy, then scored on the held-out set for accuracy, sensitivity, specificity, balanced accuracy and AUC. The final logistic model was refit on the full clean set. Earlier exploratory work also tested XGBoost on runner-only features.</dd></div>
+        <div><dt>Business impact</dt><dd>The output is a live scoreboard system for a Minor League park, where this kind of graphic does not currently exist. Any attempt cracking the season top 10 in runner top speed, jump, catcher pop time or throw velocity triggers a leaderboard, and one layout serves all four metrics so the board responds to whatever actually made the play notable.<br><br>The model's errors are designed into the product rather than treated as failures. A high Safe% that ends in an out fires GOOD TAG!, a low Safe% that ends safe fires GOOD SLIDE!, and each one points the crowd at something the tracking data cannot see, like slide quality or tag placement. The system does not need the model to be right every time to be worth running.</dd></div>
+        <div><dt>Strategic information</dt><dd>The four metrics split cleanly down the middle, two for the runner and two for the catcher, which is the shape you would want for pricing a specific matchup before the runner goes. A club could in principle ask what this runner's jump and top speed are worth against this catcher's pop time and arm, and get a Safe% rather than a hunch.<br><br>It is not ready for that, and the gap is worth stating plainly. The model is trained on 96 labeled plays, some caught stealing labels are inferred from base state rather than observed, and accuracy is modest enough that the paper calls the whole thing a proof of concept. More to the point, pitcher time to the plate is not in the model, and it is usually considered the single largest input to whether a steal succeeds. Lead distance, throw accuracy, pitch location, slide quality, tag placement and umpire judgment are all absent too. A matchup recommendation built on four features today would be confident about the half of the play it can see.<br><br>The path there is clear enough: more labeled attempts, pitcher time to the plate and lead distance added as features, and the tracking measurements validated against plays with known values.</dd></div>
+      </dl>
+    </article>
+
+    <article class="case" data-tech="python sql tableau">
+      <figure class="shotbox"><img src="airbnb-map.png" alt="Map of San Francisco neighborhoods with a listing-level point layer colored by average guest review score, beside filters for price, review count, bedrooms, bathrooms and beds" width="1600" height="1021"></figure>
+      <p class="cap">Finding Value Neighborhoods. Every listing plotted on the neighborhood boundaries and colored by average review score, with filters that recompute the neighborhood medians live.</p>
+      <figure class="shotbox"><img src="airbnb-scatter.png" alt="Scatter plot of median price per person against average guest value score for San Francisco neighborhoods, entire homes only, each mark sized by listing count" width="1600" height="901"></figure>
+      <p class="cap">Value Per Neighborhood, entire homes only. Median price per person runs from about $69 to $235 up the vertical axis while average value score spans 4.69 to 4.85 across the horizontal, which is the null result in one picture.</p>
+      <p class="kicker">Independent project</p>
+      <h3>What paying more for a San Francisco Airbnb actually buys</h3>
+      <p class="tag">Testing whether price predicts how fairly guests feel they were treated, across 7,332 listings and 36 San Francisco neighborhoods.</p>
+      <div class="chips"><span>Python</span><span>pandas</span><span>SQL</span><span>SQLite</span><span>GeoPandas</span><span>DBSCAN</span><span>Getis-Ord</span><span>Bootstrap</span><span>Tableau</span></div>
+      <p class="links"><a href="https://github.com/brettloy/SF-Airbnb-Analysis">Notebooks, extract script and workbook on GitHub</a></p>
+      <dl class="blocks">
+        <div><dt>Key insight</dt><dd>Price does not predict whether guests feel they got a fair deal. Across 1,717 entire-home listings, price per person against the guest value-for-money rating correlates at r = 0.051, which is effectively zero. Split entire homes into price quintiles and median price per person climbs from $60 to $241, a fourfold range. The location score climbs with it by 0.150. Value for money moves 0.049. Paying four times more buys a measurably better location and almost nothing in perceived value, which suggests expectations scale with price.</dd></div>
+        <div><dt>Problem</dt><dd>Which San Francisco neighborhoods are genuinely good value for a budget traveller. Nightly price cannot answer that on its own, because it mixes what a place costs with how many people it sleeps.</dd></div>
+        <div><dt>Dataset</dt><dd>The Inside Airbnb San Francisco scrape dated 14 June 2026, published CC0: 7,332 listings across 90 columns, joined to 37 neighborhood polygons. The data is thinner than the row count suggests. Only 5,932 listings carry a price, 4,767 carry review scores and 2,607 have five or more reviews, so a complete-case analysis would keep 36% of the market. Five columns are null for every single row, including three of the four host-responsiveness fields.</dd></div>
+        <div><dt>Approach and methodology</dt><dd>Most of the work was profiling, and the analysis decisions came out of it rather than out of assumption.<br><br>Missingness is not random. Listings without reviews have a median price of $358 against $230 for those with them, so dropping incomplete rows understates prices, and does it unevenly across neighborhoods. Instead of filtering, all 7,332 rows are kept and flagged, which leaves the filter decisions visible and reversible in the dashboard rather than baked into the extract.<br><br>Price is normalized per person, because entire homes run $286 median against $147 for private rooms, a gap that mostly measures capacity. That breaks on shared rooms, where price is per bed while accommodates is the capacity of the whole room, so an eight-bed dorm at $59 divides out to $7.38 a head. The 33 shared-room listings are excluded from per-person comparisons.<br><br>Central tendency is chosen per variable. Price is right-skewed, with neighborhood means above medians in 30 of 31 cases, so median. Review scores are left-skewed and heavily tied, with 14% sitting at exactly 5.00, and the median collapses 31 neighborhoods onto 13 distinct values with seven stacked at 4.82, so mean.<br><br>Review scores barely discriminate at all: 71% of listings score 4.8 or above with a standard deviation of 0.36. A neighborhood ranking by average rating would be a flat chart of noise, so that chart was deliberately not built. review_scores_value, the least compressed of the seven score columns at 48% above 4.8, became the quality axis instead.<br><br>Rankings need a floor. Bootstrapping each neighborhood 2,000 times puts the 95% interval on its average price at plus or minus 82% with 5 to 15 listings and plus or minus 50% at 15 to 30, flattening near 40% after that. A 15-listing minimum is applied to every ranking, derived rather than asserted. A second notebook runs DBSCAN clustering and Getis-Ord hot-spot analysis over 3,687 short-term listings.</dd></div>
+        <div><dt>Business impact</dt><dd>For a traveller, paying up does not buy a better-rated stay, so the money is worth spending on location when location matters and saving when it does not. For a host, the same finding runs the other way: raising price does not appear to cost anything in value ratings, because guests recalibrate.<br><br>The dashboards are built so the question can be asked again rather than just answered once. Filters for price, review count, bedrooms, bathrooms and beds recompute the neighborhood medians live, which is why the extract stays at listing grain instead of being pre-aggregated. Both notebooks are parameterized on a single vintage constant, so pointing them at a newer Inside Airbnb scrape is a one-line change and the workbook picks up the new numbers without rewiring.</dd></div>
+        <div><dt>Strategic information</dt><dd>The neighborhood-level correlation is not stable, and that is worth saying out loud rather than picking the flattering number. Aggregated to 31 neighborhood medians, price against value comes out +0.43 for entire homes, -0.20 for private rooms and -0.05 pooled. Three slices of one dataset disagreeing on sign, across 31 points on an axis spanning 0.25, is sampling noise. The listing-level figure is the one reported. Pooling cancels the signal because room-type mix moves with price: Visitacion Valley runs around 60% entire homes, while Chinatown at $144 per person is 70% private rooms.<br><br>Some questions this data cannot answer. Prices are host asking prices, not transaction prices, and are not conditioned on availability. 19% of listings have no price at all. There is no booking data, so demand is inferred from review pacing. Host responsiveness cannot be measured in this vintage. And availability_365 = 0 means either fully booked or delisted, with nothing in the column to tell the two apart.</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sk{background:var(--band);border-radius:16px;padding:24px 26px}
+.sk h4{font-size:17px;margin-bottom:12px}
+@media(max-width:700px){.skills{grid-template-columns:1fr}}
+</style>
+<section class="panel sec" id="skills" hidden>
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="sk"><h4>Python</h4><div class="chips"><span>Pandas</span><span>Polars</span><span>NumPy</span><span>scikit-learn</span><span>SciPy</span><span>Matplotlib</span><span>Seaborn</span></div></div>
+      <div class="sk"><h4>R</h4><div class="chips"><span>dplyr</span><span>tidyr</span><span>ggplot2</span></div></div>
+      <div class="sk"><h4>Data and tools</h4><div class="chips"><span>SQL</span><span>MySQL</span><span>DBeaver</span><span>Docker</span><span>Tableau</span><span>Excel</span><span>Git</span></div></div>
+      <div class="sk"><h4>Methods</h4><div class="chips"><span>Exploratory analysis</span><span>Data profiling</span><span>Hypothesis testing</span><span>Regression</span><span>Classification</span><span>Ensemble methods</span><span>Random forest</span><span>Optimization</span><span>Geospatial joins</span></div></div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Intersection Observer for section fade-in
-    document.addEventListener('DOMContentLoaded', function() {
-      const sections = document.querySelectorAll('section');
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, {
-        threshold: 0.1
+<style>
+.school{background:var(--band);border-radius:16px;padding:28px 30px}
+.school + .school{margin-top:16px}
+.school h3{font-size:20px}
+.school .deg{color:var(--green);font-size:15.5px;margin-top:3px}
+.school .yr{color:var(--soft);font-size:14px;margin-top:2px}
+.courses{margin-top:20px;border-top:1px solid #E4D7C2}
+.courses > div{display:grid;grid-template-columns:168px 1fr;gap:24px;padding:12px 0;border-bottom:1px solid #E4D7C2}
+.courses dt{font-size:13px;color:var(--soft);padding-top:2px}
+.courses dd{margin:0;font-size:15.5px;color:var(--body)}
+@media(max-width:700px){.school{padding:22px 22px}.courses > div{grid-template-columns:1fr;gap:4px;padding:11px 0}}
+</style>
+<section class="panel sec" id="qualifications" hidden>
+  <div class="wrap">
+    <h2>Qualifications</h2>
+
+    <div class="school">
+      <h3>University of Southern California</h3>
+      <p class="deg">M.S., Applied Analytics</p>
+      <p class="yr">January 2026 to December 2027, expected. Graduate GPA 3.94.</p>
+      <dl class="courses">
+        <div><dt>Statistics</dt><dd>Statistics for Applied Data Analytics, Regression Modeling for Applied Predictive Analytics</dd></div>
+        <div><dt>Machine learning</dt><dd>Applied Machine Learning for Business Applications</dd></div>
+        <div><dt>Optimization</dt><dd>Applied Optimization and Simulation</dd></div>
+        <div><dt>Analytics and AI</dt><dd>Applied Business Analytics and Artificial Intelligence</dd></div>
+        <div><dt>Communication</dt><dd>Visualization and Storytelling With Data</dd></div>
+      </dl>
+    </div>
+
+    <div class="school">
+      <h3>University of California, Davis</h3>
+      <p class="deg">B.S., Statistics, Data Science Track, with a minor in Mathematics</p>
+      <p class="yr">September 2021 to June 2025</p>
+      <dl class="courses">
+        <div><dt>Statistics and inference</dt><dd>Regression Analysis, Analysis of Variance, Probability Theory, Mathematical Statistics, Bayesian Statistical Inference, Multivariate Data Analysis</dd></div>
+        <div><dt>Data science</dt><dd>Gateway to Data Science, Statistical Data Science, Statistical Learning, Practice in Data Science</dd></div>
+        <div><dt>Computing</dt><dd>Introduction to Programming, Statistical Data Technologies, Advanced Statistical Computing</dd></div>
+        <div><dt>Mathematics</dt><dd>Calculus sequence, Vector Analysis, Linear Algebra, Applied Linear Algebra, Numerical Analysis, Mathematics for Data Analytics, Probability</dd></div>
+      </dl>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.contact{background:var(--band);padding:62px 0 70px}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.7vw,40px);line-height:1.18;max-width:20ch}
+.avail{margin-top:16px;color:var(--soft);font-size:16px}
+.reach{display:flex;flex-wrap:wrap;gap:14px 46px;margin-top:30px}
+.reach dt{font-size:13px;color:var(--soft)}
+.reach dd{margin:2px 0 0;font-size:16.5px}
+</style>
+<section class="panel" id="contact" hidden>
+  <div class="contact">
+    <div class="wrap">
+      <h2>If you're hiring for a data team, I'd like to hear about it.</h2>
+      <p class="avail">Based in the San Francisco Bay Area, open to on-site or hybrid.</p>
+      <dl class="reach">
+        <div><dt>Email</dt><dd><a href="mailto:brettloy07@gmail.com">brettloy07@gmail.com</a></dd></div>
+        <div><dt>Phone</dt><dd class="num">650-766-9194</dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/brett-loy-461b13240/">/in/brett-loy</a></dd></div>
+        <div><dt>Resume</dt><dd><button class="linkish" type="button" data-resume>Download the PDF</button></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.linkish{font:inherit;font-size:16.5px;background:none;border:0;padding:0;color:var(--green);cursor:pointer;border-bottom:1px solid rgba(79,107,82,.35)}
+.linkish:hover{border-bottom-color:var(--green)}
+.modal[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(43,42,38,.42)}
+.modal-card{background:var(--bg);border-radius:18px;padding:30px 32px;max-width:440px;width:100%;box-shadow:0 18px 50px rgba(43,42,38,.24)}
+.modal-card h3{font-size:22px}
+.modal-card p{margin-top:10px;color:var(--body);font-size:15.5px}
+.modal-actions{display:flex;gap:11px;margin-top:24px;flex-wrap:wrap}
+.modal-actions a,.modal-actions button{font:inherit;font-size:15px;border-radius:999px;padding:10px 21px;cursor:pointer;text-decoration:none;border:1px solid #D6C9B4;background:transparent;color:var(--ink)}
+.modal-actions .solid{background:var(--green);border-color:var(--green);color:var(--bg)}
+.rmNote{margin-top:14px;font-size:14.5px;color:#A8291C}
+.rmNote[hidden]{display:none}
+</style>
+<div class="modal" id="resumeModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <h3 id="rmTitle">Download my resume?</h3>
+    <p>One page PDF, updated December 2026. It covers the same work as this site, in the format most application systems expect.</p>
+    <div class="modal-actions">
+      <a class="solid" id="rmGo" href="Brett_Loy_Resume.pdf" download="Brett_Loy_Resume.pdf">Yes, download it</a>
+      <button type="button" id="rmNo">Not right now</button>
+    </div>
+    <p class="rmNote" id="rmNote" hidden></p>
+  </div>
+</div>
+
+
+<style>
+.foot{padding:22px 0 32px;font-size:14px;color:var(--soft);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<div class="wrap foot">
+  <span>Brett Loy, San Francisco Bay Area</span>
+  <span>Updated December 2026</span>
+</div>
+
+<script>
+(function(){
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  var links  = [].slice.call(document.querySelectorAll('.topnav a'));
+  var ids    = panels.map(function(p){ return p.id; });
+
+  function show(name, scroll){
+    if(ids.indexOf(name) === -1) name = 'home';
+    panels.forEach(function(p){ p.hidden = p.id !== name; });
+    links.forEach(function(a){
+      if(a.getAttribute('href') === '#' + name) a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    if(scroll) window.scrollTo(0,0);
+  }
+
+  window.addEventListener('hashchange', function(){
+    show(location.hash.slice(1), true);
+  });
+
+  show(location.hash.slice(1) || 'home', false);
+
+  var modal = document.getElementById('resumeModal');
+  var opener = null;
+  function closeResume(){
+    modal.hidden = true;
+    if(opener && opener.focus) opener.focus();
+    opener = null;
+  }
+  [].forEach.call(document.querySelectorAll('[data-resume]'), function(btn){
+    btn.addEventListener('click', function(){
+      opener = btn;
+      modal.hidden = false;
+      document.getElementById('rmGo').focus();
+    });
+  });
+  document.getElementById('rmNo').addEventListener('click', closeResume);
+  var rmGo = document.getElementById('rmGo');
+  var rmNote = document.getElementById('rmNote');
+  var saver = null;
+  if(window.claude && typeof window.claude.use === 'function'){
+    try{
+      window.claude.use('downloads').then(function(ns){ saver = ns; }, function(){});
+    }catch(e){}
+  }
+  rmGo.addEventListener('click', function(e){
+    rmNote.hidden = true;
+    if(!saver){ setTimeout(closeResume, 150); return; }  // plain link handles it
+    e.preventDefault();
+    fetch('Brett_Loy_Resume.pdf')
+      .then(function(r){ if(!r.ok) throw new Error('fetch'); return r.blob(); })
+      .then(function(blob){ return saver.save({filename:'Brett_Loy_Resume.pdf', data:blob}); })
+      .then(function(){ closeResume(); })
+      .catch(function(err){
+        var code = err && err.code;
+        rmNote.textContent = code === 'declined'
+          ? 'No problem. The file is still here if you change your mind.'
+          : 'That did not go through. You can email me and I will send it over.';
+        rmNote.hidden = false;
       });
-      
-      sections.forEach(section => {
-        observer.observe(section);
-      });
-      
-      // Smooth scrolling for navbar links
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-          e.preventDefault();
-          
-          const targetId = this.getAttribute('href');
-          if (targetId === '#') return;
-          
-          const targetElement = document.querySelector(targetId);
-          
-          if (targetElement) {
-            const offsetTop = targetElement.offsetTop - 70;
-            
-            window.scrollTo({
-              top: offsetTop,
-              behavior: 'smooth'
-            });
-            
-            // Close navbar on mobile after clicking a link
-            const navbarCollapse = document.querySelector('.navbar-collapse');
-            if (navbarCollapse.classList.contains('show')) {
-              navbarCollapse.classList.remove('show');
-            }
-          }
-        });
+  });
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeResume(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !modal.hidden) closeResume(); });
+
+  var tabs = document.getElementById('tabs');
+  if(tabs){
+    var cases = [].slice.call(document.querySelectorAll('.case'));
+    tabs.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      [].forEach.call(tabs.children, function(o){ o.classList.toggle('on', o === b); });
+      var f = b.dataset.filter;
+      cases.forEach(function(c){
+        c.hidden = f !== 'all' && c.dataset.tech.split(' ').indexOf(f) === -1;
       });
     });
-  </script>
+  }
+})();
+</script>
+<style>
+/* Hover states. Pointer devices only, so touch screens never get a stuck state.
+   The reduced-motion rule in <head> disables every transition below. */
+@media (hover:hover) and (pointer:fine){
+
+  /* Content blocks: a small lift and a warmer edge. */
+  .job,.sk,.school,.facts,.case{
+    transition:transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease-out, background-color .18s ease-out;
+  }
+  .job:hover,.sk:hover,.school:hover,.facts:hover{
+    transform:translateY(-2px);
+    background:#F0E4D2;
+    box-shadow:0 6px 18px rgba(79,107,82,.10);
+  }
+  .case:hover{
+    transform:translateY(-2px);
+    border-color:var(--pale);
+    box-shadow:0 6px 20px rgba(79,107,82,.10);
+  }
+
+  /* Rows inside a card: light the row the eye is on. */
+  .blocks > div,.courses > div,.facts div{transition:background-color .15s ease-out}
+  .blocks > div:hover,.courses > div:hover{background:rgba(187,203,188,.14)}
+
+  /* Figures: lift the image off the page slightly. */
+  .shotbox img{transition:box-shadow .2s ease-out, border-color .2s ease-out}
+  .shotbox:hover img{box-shadow:0 8px 24px rgba(43,42,38,.13);border-color:var(--pale)}
+
+  /* Numbers: the stat band and tool strip are not clickable, so they shift color only. */
+  .band .wrap > div,.tools .wrap > div{transition:transform .18s ease-out}
+  .band b,.tools b{transition:color .18s ease-out}
+  .band .wrap > div:hover,.tools .wrap > div:hover{transform:translateY(-2px)}
+  .tools .wrap > div:hover b{color:var(--green)}
+  .band .wrap > div:hover b{color:#3C5440}
+
+  /* Chips fill in. */
+  .chips span{transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out}
+  .chips span:hover{background:var(--green);border-color:var(--green);color:var(--bg)}
+
+  /* Interactive controls. */
+  .topnav a{transition:background-color .15s ease-out, color .15s ease-out}
+  .topnav a:hover:not([aria-current=page]){background:rgba(187,203,188,.28);color:var(--green)}
+  .tabs button{transition:background-color .15s ease-out, border-color .15s ease-out, color .15s ease-out}
+  .tabs button:hover:not(.on){border-color:var(--green);color:var(--green)}
+  .cta a{transition:transform .15s ease-out, background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out}
+  .cta a:hover{transform:translateY(-1px)}
+  .cta .solid:hover{background:#3C5440;box-shadow:0 5px 14px rgba(79,107,82,.28)}
+  .cta .ghost:hover{border-color:var(--green);color:var(--green)}
+
+  /* Text links underline on approach. */
+  .links a,.reach a,.wordmark{transition:color .15s ease-out}
+  .links a:hover,.reach a:hover{color:#3C5440}
+
+  /* Portrait: a quiet warm-up, no zoom. */
+  .shot img{transition:filter .25s ease-out}
+  .shot:hover img{filter:saturate(1.06) brightness(1.02)}
+}
+</style>
 </body>
 </html>
-
