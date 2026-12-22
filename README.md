@@ -7,7 +7,7 @@ Case studies on the site
 
 Each one is written up the same way: the problem, the dataset, the method, and what came out of it. Code lives in its own repository.
 
-Rebuilding California housing records A seven stage Python pipeline over 546,636 listings and 413,512 closed sales from CRMLS, with FRED mortgage rates and school district boundaries joined on, feeding 10+ Tableau dashboards and a market intelligence report on San Mateo County. Profiling caught 179 duplicate sales records and a set of close dates sitting in the future before any of it reached a chart.
+Rebuilding California housing records A seven stage Python pipeline over 546,636 listings and 413,512 closed sales from CRMLS, with FRED mortgage rates and school district boundaries joined on, feeding 10+ Tableau dashboards and a market intelligence report on San Mateo County. Profiling caught 179 duplicate sales records and a set of close dates sitting in the future which were filtered or flagged before any of it reached a chart.
 
 Stolen base tracking analytics SMT Data Challenge 2026, Team 305 with Brady Schenck. Detects steal attempts from raw optical player tracking rather than from scorekeeper labels, measures runner speed and jump against catcher pop time and throw velocity, and models Safe% for broadcast style scoreboard graphics.
 
