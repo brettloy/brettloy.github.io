@@ -206,6 +206,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offs
 .case{border:1px solid #E6DAC6;border-radius:18px;padding:30px 32px;background:var(--card)}
 .case + .case{margin-top:18px}
 .case[hidden]{display:none}
+.gallery{margin:0 0 26px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:4px}
+.track:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start}
+.slide img{width:100%;height:auto;border-radius:12px;border:1px solid #E6DAC6;display:block}
+.gnav{display:flex;align-items:center;gap:10px;margin-top:16px}
+.gnav button{font:inherit;font-size:14.5px;padding:8px 17px;border-radius:999px;border:1px solid #E0D3BE;background:transparent;color:var(--body);cursor:pointer}
+.gnav button[disabled]{opacity:.4;cursor:default}
+.gcount{font-size:13.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.track{scroll-behavior:auto}}
 .shotbox{min-height:148px;border-radius:12px;border:1px dashed #D3C3A8;background:#F7F0E4;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 30px;font-size:13.5px;color:#9A8B73;line-height:1.55;margin-bottom:24px}
 .shotbox:has(img){min-height:0;padding:0;border:0;background:none}
 .shotbox img{width:100%;height:auto;border-radius:12px;display:block;border:1px solid #E6DAC6}
@@ -239,8 +249,31 @@ figure.shotbox{margin:0 0 10px}
     </div>
 
     <article class="case" data-tech="python sql tableau">
-      <figure class="shotbox"><img src="idx-dashboard.png" alt="Tableau dashboard showing San Mateo County new listings and closed sales by month, with separate lines for 2024, 2025 and 2026" width="1500" height="1399"></figure>
-      <p class="cap">Market Activity dashboard. New listings and closed sales by month, one line per year, filterable by city, county, ZIP code and property sub type.</p>
+      <figure class="gallery">
+        <div class="track" tabindex="0" role="group" aria-label="IDX Exchange dashboards, four of them">
+          <div class="slide">
+            <img src="idx-dashboard.png" alt="Line charts of San Mateo County new listings and closed sales by month, one line per year" width="1500" height="1804">
+            <p class="cap">New listings and closed sales by month, one line per year. The 2025 lines sit well below 2024 across almost every month, which is the frozen market in one picture.</p>
+          </div>
+          <div class="slide">
+            <img src="idx-price.png" alt="Line charts of monthly median close price and average days on market for San Mateo County" width="1500" height="1804">
+            <p class="cap">Median close price and average days on market. Price holds between 1.29M and 1.48M across both years while volume collapses, and days on market runs a U shape with its low in spring.</p>
+          </div>
+          <div class="slide">
+            <img src="idx-ratio.png" alt="Line charts of average close to original list price ratio and median price per square foot" width="1500" height="1804">
+            <p class="cap">Close to original list price ratio and price per square foot. The ratio stays above 1.0 nearly all year, so homes that do sell are still going over asking even with volume down.</p>
+          </div>
+          <div class="slide">
+            <img src="idx-agents.png" alt="Bar charts ranking top listing agents and teams, and top listing offices, by sales volume and units sold" width="1500" height="1804">
+            <p class="cap">Top listing agents and offices, with volume and units side by side. The two rank differently, which is the point: an agent working the luxury end matches another's dollar volume on far fewer sales.</p>
+          </div>
+        </div>
+        <div class="gnav">
+          <button type="button" data-g="prev" aria-label="Previous dashboard">Previous</button>
+          <button type="button" data-g="next" aria-label="Next dashboard">Next</button>
+          <span class="gcount" aria-live="polite">1 of 4</span>
+        </div>
+      </figure>
       <p class="kicker">Internship, IDX Exchange</p>
       <h3>Rebuilding two and a half years of California housing records</h3>
       <p class="tag">Making a market intelligence report possible by fixing the data underneath it first.</p>
@@ -275,10 +308,23 @@ figure.shotbox{margin:0 0 10px}
     </article>
 
     <article class="case" data-tech="python sql tableau">
-      <figure class="shotbox"><img src="airbnb-map.png" alt="Map of San Francisco neighborhoods with a listing-level point layer colored by average guest review score, beside filters for price, review count, bedrooms, bathrooms and beds" width="1600" height="1021"></figure>
-      <p class="cap">Finding Value Neighborhoods. Every listing plotted on the neighborhood boundaries and colored by average review score, with filters that recompute the neighborhood medians live.</p>
-      <figure class="shotbox"><img src="airbnb-scatter.png" alt="Scatter plot of median price per person against average guest value score for San Francisco neighborhoods, entire homes only, each mark sized by listing count" width="1600" height="901"></figure>
-      <p class="cap">Value Per Neighborhood, entire homes only. Median price per person runs from about $69 to $235 up the vertical axis while average value score spans 4.69 to 4.85 across the horizontal, which is the null result in one picture.</p>
+      <figure class="gallery">
+        <div class="track" tabindex="0" role="group" aria-label="San Francisco Airbnb dashboards, two of them">
+          <div class="slide">
+            <img src="airbnb-map.png" alt="Map of San Francisco neighborhoods with a listing-level point layer colored by average guest review score, beside filters for price, review count, bedrooms, bathrooms and beds" width="1600" height="1021">
+            <p class="cap">Finding Value Neighborhoods. Every listing plotted on the neighborhood boundaries and colored by average review score, with filters that recompute the neighborhood medians live.</p>
+          </div>
+          <div class="slide">
+            <img src="airbnb-scatter.png" alt="Scatter plot of median price per person against average guest value score for San Francisco neighborhoods, entire homes only, each mark sized by listing count" width="1600" height="1021">
+            <p class="cap">Value Per Neighborhood, entire homes only. Median price per person runs from about $69 to $235 up the vertical axis while average value score spans 4.69 to 4.85 across the horizontal, which is the null result in one picture.</p>
+          </div>
+        </div>
+        <div class="gnav">
+          <button type="button" data-g="prev" aria-label="Previous dashboard">Previous</button>
+          <button type="button" data-g="next" aria-label="Next dashboard">Next</button>
+          <span class="gcount" aria-live="polite">1 of 2</span>
+        </div>
+      </figure>
       <p class="kicker">Independent project</p>
       <h3>What paying more for a San Francisco Airbnb actually buys</h3>
       <p class="tag">Testing whether price predicts how fairly guests feel they were treated, across 7,332 listings and 36 San Francisco neighborhoods.</p>
@@ -439,6 +485,41 @@ figure.shotbox{margin:0 0 10px}
   });
 
   show(location.hash.slice(1) || 'home', false);
+
+  [].forEach.call(document.querySelectorAll('.gallery'), function(gal){
+    var track  = gal.querySelector('.track');
+    var slides = gal.querySelectorAll('.slide');
+    var countEl= gal.querySelector('.gcount');
+    var prevB  = gal.querySelector('[data-g="prev"]');
+    var nextB  = gal.querySelector('[data-g="next"]');
+    if(!track || !slides.length) return;
+    var step = function(){ return track.clientWidth + 18; };
+    var at = function(){
+      return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step())));
+    };
+    var sync = function(){
+      var n = at();
+      countEl.textContent = (n + 1) + ' of ' + slides.length;
+      prevB.disabled = n === 0;
+      nextB.disabled = n === slides.length - 1;
+    };
+    var go = function(d){
+      var n = Math.max(0, Math.min(slides.length - 1, at() + d));
+      track.scrollTo({left: n * step(), behavior: 'smooth'});
+    };
+    prevB.addEventListener('click', function(){ go(-1); });
+    nextB.addEventListener('click', function(){ go(1); });
+    track.addEventListener('scroll', function(){
+      clearTimeout(track._t);
+      track._t = setTimeout(sync, 90);
+    });
+    track.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight'){ e.preventDefault(); go(1); }
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); go(-1); }
+    });
+    window.addEventListener('resize', sync);
+    sync();
+  });
 
   var modal = document.getElementById('resumeModal');
   var opener = null;
